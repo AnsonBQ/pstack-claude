@@ -14,7 +14,9 @@ export function install(pi: ExtensionAPI, settings: Settings): void {
   const scheduler = new Scheduler(pi);
   const oneShot = registerOneShot(pi, settings, runner);
   registerAgentTools(pi, runner);
-  registerAsk(pi, oneShot);
+  // LOCAL PATCH (Anson, 2026-10-26): ask_user_question comes from @juicesharp/rpiv-ask-user-question;
+  // two owners of one tool name make pi refuse to start. `pi update` (git reset --hard) undoes this.
+  void registerAsk;
   registerSchedule(pi, scheduler, oneShot);
   registerPromptSections(pi, settings);
   registerPathSkills(pi, settings);
